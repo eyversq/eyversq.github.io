@@ -1,7 +1,7 @@
 <h1 align="center">eyversq.github.io</h1>
 
 <p align="center">
-  Personal portfolio of eyversq, a design-driven software engineer.
+  Personal portfolio of Eyver Gómez, a design-driven software engineer.
 </p>
 
 <p align="center">

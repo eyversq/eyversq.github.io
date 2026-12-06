@@ -1,7 +1,7 @@
 <h1 align="center">eyversq.github.io</h1>
 
 <p align="center">
-  Portafolio personal de eyversq, ingeniero de software centrado en el diseño.
+  Portafolio personal de Eyver Gómez, ingeniero de software centrado en el diseño.
 </p>
 
 <p align="center">
