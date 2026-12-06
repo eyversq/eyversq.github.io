@@ -158,6 +158,7 @@
   .list h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; }
   .list .where { color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
   .list p { text-align: justify; }
+  .list p.plain { text-align: left; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chips span { border: 1px solid var(--ink); border-radius: 2px; padding: 1px 6px; text-transform: uppercase; font-size: 11px; }
@@ -359,17 +360,14 @@
     <article class="item" id="skills" data-group="profile">
       <button class="row" type="button" aria-expanded="false" aria-controls="p-skills">
         <span class="title"><span><span class="es">Perfil</span><span class="en">Profile</span> 04:</span><span><span class="es">Habilidades</span><span class="en">Skills</span></span></span>
-        <span class="tag"><span class="es">(Las herramientas, 7 áreas)</span><span class="en">(The toolset, 7 fields)</span></span>
+        <span class="tag"><span class="es">(Las herramientas, 4 áreas)</span><span class="en">(The toolset, 4 fields)</span></span>
       </button>
       <div class="panel" id="p-skills"><div class="inner"><div class="body">
         <ul class="list">
-          <li><span class="when"><span class="es">IA</span><span class="en">AI</span></span><div><h3><span class="es">IA y modelos de lenguaje</span><span class="en">AI &amp; LLMs</span></h3><div class="chips"><span>OpenAI API</span><span>Claude API</span><span class="es">Ingeniería de prompts</span><span class="en">Prompt engineering</span><span class="es">Chatbots y asistentes</span><span class="en">Chatbots &amp; assistants</span><span class="es">RAG y búsqueda vectorial</span><span class="en">RAG &amp; vector search</span><span>Claude Code</span><span>Cursor</span><span>Copilot</span></div></div></li>
-          <li><span class="when"><span class="es">Automatización</span><span class="en">Automation</span></span><div><h3><span class="es">Automatización de procesos</span><span class="en">Process automation</span></h3><div class="chips"><span>n8n</span><span>Make</span><span>Zapier</span><span class="es">APIs REST y webhooks</span><span class="en">REST APIs &amp; webhooks</span><span>Web scraping</span><span class="es">Scripts en Python</span><span class="en">Python scripting</span><span class="es">Excel y Google Sheets</span><span class="en">Excel &amp; Google Sheets</span></div></div></li>
-          <li><span class="when"><span class="es">Código</span><span class="en">Code</span></span><div><h3><span class="es">Programación</span><span class="en">Programming</span></h3><div class="chips"><span>Python</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>SQL</span><span>Git / GitHub</span><span>Postman</span><span>JSON / CSV</span></div></div></li>
-          <li><span class="when">Web</span><div><h3><span class="es">Desarrollo web</span><span class="en">Web development</span></h3><div class="chips"><span class="es">Sitios responsivos</span><span class="en">Responsive websites</span><span>Landing pages</span><span class="es">Herramientas internas</span><span class="en">Internal tools</span><span>WordPress</span><span class="es">Implementación de UI</span><span class="en">UI implementation</span><span>SEO</span><span class="es">Rendimiento</span><span class="en">Performance</span></div></div></li>
-          <li><span class="when"><span class="es">Datos</span><span class="en">Data</span></span><div><h3><span class="es">Datos y negocio</span><span class="en">Data &amp; business</span></h3><div class="chips"><span>Power BI</span><span class="es">Excel avanzado</span><span class="en">Advanced Excel</span><span>SAP ERP</span><span class="es">Tableros y KPIs</span><span class="en">Dashboards &amp; KPIs</span><span class="es">Documentación de procesos</span><span class="en">Process documentation</span></div></div></li>
-          <li><span class="when">Cloud</span><div><h3><span class="es">Nube y seguridad</span><span class="en">Cloud &amp; security</span></h3><div class="chips"><span class="es">AWS (AI Practitioner)</span><span class="en">AWS (AI Practitioner)</span><span class="es">Redes</span><span class="en">Networking</span><span class="es">Seguridad en la nube</span><span class="en">Cloud security</span><span>Palo Alto Networks</span></div></div></li>
-          <li><span class="when"><span class="es">Método</span><span class="en">Workflow</span></span><div><h3><span class="es">Forma de trabajo</span><span class="en">Ways of working</span></h3><div class="chips"><span class="es">Alcance y estimación</span><span class="en">Scoping &amp; estimation</span><span class="es">Comunicación asíncrona</span><span class="en">Async communication</span><span class="es">Documentación clara</span><span class="en">Clear documentation</span><span class="es">Entregas iterativas</span><span class="en">Iterative delivery</span><span>Notion</span><span>Trello</span><span>Slack</span></div></div></li>
+          <li><span class="when"><span class="es">IA</span><span class="en">AI</span></span><p class="plain">OpenAI · Claude · RAG · Chatbots</p></li>
+          <li><span class="when"><span class="es">Automatización</span><span class="en">Automation</span></span><p class="plain">n8n · Make · Zapier · Python</p></li>
+          <li><span class="when">Web</span><p class="plain">JavaScript · HTML · CSS · SQL · Git</p></li>
+          <li><span class="when"><span class="es">Datos y nube</span><span class="en">Data &amp; cloud</span></span><p class="plain">Power BI · Excel · SAP · AWS</p></li>
         </ul>
       </div></div></div>
     </article>
