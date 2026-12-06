@@ -74,13 +74,6 @@
   .nav a { transition: opacity .2s; }
   .nav a:hover { opacity: .55; }
   .nav a.is-active { font-weight: 700; }
-  .nav a.hot { color: var(--accent); font-weight: 700; }
-  .nav a.hot::before {
-    content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent); margin-right: 7px; vertical-align: 1px;
-    animation: pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse { 50% { opacity: .25; } }
 
   /* ---------- Filas desplegables ---------- */
   main { flex: 1; }
@@ -158,7 +151,8 @@
   .list h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; }
   .list .where { color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
   .list p { text-align: justify; }
-  .list p.plain { text-align: left; }
+  .list p.plain { display: flex; flex-wrap: wrap; gap: 2px 0; text-align: left; }
+  .list p.plain span + span::before { content: "·"; color: var(--muted); margin: 0 9px; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chips span { border: 1px solid var(--ink); border-radius: 2px; padding: 1px 6px; text-transform: uppercase; font-size: 11px; }
@@ -250,7 +244,6 @@
   <a href="/about" data-group="profile"><span class="es">Perfil</span><span class="en">Profile</span></a>
   <a href="/certificates" data-group="archive"><span class="es">Archivo</span><span class="en">Archive</span></a>
   <a href="/contact" data-group="contact"><span class="es">Contacto</span><span class="en">Contact</span></a>
-  <a class="hot" href="https://cal.com/eyversq/15min" target="_blank" rel="noopener"><span class="es">Disponible para contratos</span><span class="en">Available for work</span></a>
 </nav>
 
 <main id="main">
@@ -364,10 +357,10 @@
       </button>
       <div class="panel" id="p-skills"><div class="inner"><div class="body">
         <ul class="list">
-          <li><span class="when"><span class="es">IA</span><span class="en">AI</span></span><p class="plain">OpenAI · Claude · RAG · Chatbots</p></li>
-          <li><span class="when"><span class="es">Automatización</span><span class="en">Automation</span></span><p class="plain">n8n · Make · Zapier · Python</p></li>
-          <li><span class="when">Web</span><p class="plain">JavaScript · HTML · CSS · SQL · Git</p></li>
-          <li><span class="when"><span class="es">Datos y nube</span><span class="en">Data &amp; cloud</span></span><p class="plain">Power BI · Excel · SAP · AWS</p></li>
+          <li><span class="when"><span class="es">IA</span><span class="en">AI</span></span><p class="plain"><span>OpenAI</span><span>Claude</span><span>RAG</span><span>Chatbots</span></p></li>
+          <li><span class="when"><span class="es">Automatización</span><span class="en">Automation</span></span><p class="plain"><span>n8n</span><span>Make</span><span>Zapier</span><span>Python</span></p></li>
+          <li><span class="when">Web</span><p class="plain"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>SQL</span><span>Git</span></p></li>
+          <li><span class="when"><span class="es">Datos y nube</span><span class="en">Data &amp; cloud</span></span><p class="plain"><span>Power BI</span><span>Excel</span><span>SAP</span><span>AWS</span></p></li>
         </ul>
       </div></div></div>
     </article>
