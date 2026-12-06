@@ -151,8 +151,9 @@
   .list h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; }
   .list .where { color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
   .list p { text-align: justify; }
+  .list.skills li { grid-template-columns: 250px 1fr; }
   .list p.plain { display: flex; flex-wrap: wrap; gap: 2px 0; text-align: left; }
-  .list p.plain span + span::before { content: "·"; color: var(--muted); margin: 0 9px; }
+  .list p.plain > span + span::before { content: "·"; color: var(--muted); margin: 0 9px; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chips span { border: 1px solid var(--ink); border-radius: 2px; padding: 1px 6px; text-transform: uppercase; font-size: 11px; }
@@ -214,6 +215,7 @@
     .meta .clock { display: none; }
     .nav { gap: 6px 20px; }
     .list li { grid-template-columns: 1fr; }
+    .list.skills li { grid-template-columns: 1fr; }
     .stats b { font-size: 36px; }
     .text p, .list p { text-align: left; }
   }
@@ -353,13 +355,15 @@
     <article class="item" id="skills" data-group="profile">
       <button class="row" type="button" aria-expanded="false" aria-controls="p-skills">
         <span class="title"><span><span class="es">Perfil</span><span class="en">Profile</span> 04:</span><span><span class="es">Habilidades</span><span class="en">Skills</span></span></span>
-        <span class="tag"><span class="es">(Las herramientas, 4 áreas)</span><span class="en">(The toolset, 4 fields)</span></span>
+        <span class="tag"><span class="es">(Las herramientas, 6 áreas)</span><span class="en">(The toolset, 6 fields)</span></span>
       </button>
       <div class="panel" id="p-skills"><div class="inner"><div class="body">
-        <ul class="list">
-          <li><span class="when"><span class="es">IA</span><span class="en">AI</span></span><p class="plain"><span>OpenAI</span><span>Claude</span><span>RAG</span><span>Chatbots</span></p></li>
-          <li><span class="when"><span class="es">Automatización</span><span class="en">Automation</span></span><p class="plain"><span>n8n</span><span>Make</span><span>Zapier</span><span>Python</span></p></li>
-          <li><span class="when">Web</span><p class="plain"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>SQL</span><span>Git</span></p></li>
+        <ul class="list skills">
+          <li><span class="when"><span class="es">Agentes de IA y orquestación</span><span class="en">AI agents &amp; orchestration</span></span><p class="plain"><span>Claude</span><span>OpenAI</span><span>MCP</span><span>n8n</span><span>Make</span></p></li>
+          <li><span class="when"><span class="es">RAG avanzado</span><span class="en">Advanced RAG</span></span><p class="plain"><span>Embeddings</span><span><span class="es">Búsqueda híbrida</span><span class="en">Hybrid search</span></span><span>Reranking</span></p></li>
+          <li><span class="when"><span class="es">Evaluación, seguridad y gobernanza</span><span class="en">Evaluation, security &amp; governance</span></span><p class="plain"><span>Evals</span><span>Guardrails</span><span><span class="es">Observabilidad</span><span class="en">Observability</span></span></p></li>
+          <li><span class="when"><span class="es">Supervisión humana y flujos</span><span class="en">Human oversight &amp; workflows</span></span><p class="plain"><span>Human-in-the-loop</span><span><span class="es">Rediseño de procesos</span><span class="en">Process redesign</span></span></p></li>
+          <li><span class="when"><span class="es">Desarrollo</span><span class="en">Development</span></span><p class="plain"><span>Python</span><span>TypeScript</span><span>SQL</span><span>APIs</span><span>Git</span></p></li>
           <li><span class="when"><span class="es">Datos y nube</span><span class="en">Data &amp; cloud</span></span><p class="plain"><span>Power BI</span><span>Excel</span><span>SAP</span><span>AWS</span></p></li>
         </ul>
       </div></div></div>
