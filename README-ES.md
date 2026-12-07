@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://eyversq.github.io/"><b>Sitio en vivo</b></a> ·
+  <a href="https://eyver.my/"><b>Sitio en vivo</b></a> ·
   <sub><a href="README.md">English</a> · Español</sub>
 </p>
 
