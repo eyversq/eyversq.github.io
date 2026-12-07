@@ -2,14 +2,14 @@
 
 Uso: python apps.py   (lee apps.json)
 - Crea <ruta>/index.html, que redirige a la app y conserva la ruta y la consulta (eyver.my/goodlift/x?y -> app/x?y).
-- Pone los enlaces en el pie de index.html, entre <!-- apps --> y <!-- /apps -->, y copia index.html a 404.html y a las secciones.
+- Copia index.html a 404.html y a las secciones.
 """
 import json, re
 from html import escape
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
-SECCIONES = ['404.html', 'about', 'certificates', 'contact', 'education', 'experience', 'skills']
+SECCIONES = ['404.html', 'good-lift', 'about', 'certificates', 'contact', 'education', 'experience', 'skills']
 
 
 def redireccion(app):
@@ -32,13 +32,7 @@ def main():
         d = RAIZ / a['ruta']
         d.mkdir(exist_ok=True)
         (d / 'index.html').write_text(redireccion(a), encoding='utf-8', newline='\n')
-    enlaces = ''.join(f'\n  <a class="red" href="/{a["ruta"]}">{escape(a["nombre"])} ↗</a>' for a in apps)
-    idx = RAIZ / 'index.html'
-    html = idx.read_text(encoding='utf-8')
-    if '<!-- apps -->' not in html:
-        html = html.replace('<footer class="footer">', '<footer class="footer"><!-- apps --><!-- /apps -->', 1)
-    html = re.sub(r'<!-- apps -->.*?<!-- /apps -->', lambda _: f'<!-- apps -->{enlaces}\n  <!-- /apps -->', html, flags=re.S)
-    idx.write_text(html, encoding='utf-8', newline='\n')
+    html = (RAIZ / 'index.html').read_text(encoding='utf-8')
     for s in SECCIONES:
         destino = RAIZ / s if s.endswith('.html') else RAIZ / s / 'index.html'
         destino.write_text(html, encoding='utf-8', newline='\n')

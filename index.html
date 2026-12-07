@@ -78,7 +78,9 @@
   /* ---------- Filas desplegables ---------- */
   main { flex: 1; }
   /* Cubo giratorio */
-  .cube-scene { display: flex; justify-content: center; padding: 44px 0 0; perspective: 700px; pointer-events: none; }
+  .cube-scene { display: flex; justify-content: center; padding: 44px 0 0; perspective: 700px; }
+  .cube { cursor: grab; touch-action: none; user-select: none; }
+  .cube.arrastrando { cursor: grabbing; }
   .cube { position: relative; --s: 84px; width: var(--s); height: var(--s); transform-style: preserve-3d; animation: spin 14s linear infinite; }
   .cube i { position: absolute; inset: 0; border: 1px solid rgba(0, 0, 0, .25); backface-visibility: hidden; }
   .cube i:nth-child(1) { background: #ff2400; }
@@ -243,6 +245,7 @@
 </header>
 
 <nav class="nav" aria-label="Principal">
+  <a href="/good-lift" data-group="work"><span class="es">Trabajos</span><span class="en">Work</span></a>
   <a href="/about" data-group="profile"><span class="es">Perfil</span><span class="en">Profile</span></a>
   <a href="/certificates" data-group="archive"><span class="es">Archivo</span><span class="en">Archive</span></a>
   <a href="/contact" data-group="contact"><span class="es">Contacto</span><span class="en">Contact</span></a>
@@ -254,6 +257,33 @@
 
 
 
+
+    <!-- WORK 01 -->
+    <article class="item" id="good-lift" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-good-lift">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 01:</span><span>Good Lift</span></span>
+        <span class="tag"><span class="es">(La app de coaching de powerlifting, privado)</span><span class="en">(The powerlifting coaching app, private)</span></span>
+      </button>
+      <div class="panel" id="p-good-lift"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide contain"><img src="assets/work/good-lift/panel-claro.webp" alt="Good Lift: Coach dashboard" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/good-lift/programar-claro.webp" alt="Good Lift: Programming the week" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/good-lift/fases-oscuro.webp" alt="Good Lift: Training block phases, dark theme" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/good-lift/competir-claro.webp" alt="Good Lift: Live meets" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/good-lift/iphone-sesion-front-claro.webp" alt="Good Lift: The athlete session on the phone" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/good-lift/iphone-nutricion-front-oscuro.webp" alt="Good Lift: Nutrition on the phone, dark theme" loading="lazy" decoding="async"></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>App web instalable · Repositorio privado.</strong> Plataforma de coaching de powerlifting para entrenadores y sus atletas: programación por semanas y bloques con e1RM y tonelaje, registro de series con RPE, nutrición con IA, cobros, chat y competencias en vivo con mesa de jueces, todo con funcionamiento sin conexión. Identidad de marca propia (logo de disco generado por código, temas Mármol y Tinta, bronce y cielo) y una portada con capturas reales de la app.</p>
+          <p class="en"><strong>Installable web app · Private repository.</strong> A powerlifting coaching platform for coaches and their athletes: weekly and block programming with e1RM and tonnage, set logging with RPE, AI-assisted nutrition, payments, chat and live meets with a judges' table, and it all works offline. It has its own brand identity (a plate logo generated from code, Marble and Ink themes, bronze and sky) and a home page built with real screenshots of the app.</p>
+          <div class="chips"><span>JavaScript</span><span>Vite</span><span>PWA</span><span>Firebase</span><span>Cloudflare Workers</span><span>Gemini</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="https://cal.com/eyversq/15min" target="_blank" rel="noopener"><span class="es">Agendar una demo ↗</span><span class="en">Book a demo ↗</span></a>
+          <a href="https://goodliftx.web.app" target="_blank" rel="noopener"><span class="es">Ver la app ↗</span><span class="en">View the app ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
 
     <!-- PROFILE 01 -->
     <article class="item" id="about" data-group="profile">
@@ -415,9 +445,7 @@
 
 </main>
 
-<footer class="footer"><!-- apps -->
-  <a class="red" href="/goodlift">Good Lift ↗</a>
-  <!-- /apps -->
+<footer class="footer">
   <a href="https://github.com/eyversq" target="_blank" rel="noopener">GitHub</a>
   <a href="https://wa.me/573127115299" target="_blank" rel="noopener">WhatsApp</a>
   <a href="https://cal.com/eyversq/15min" target="_blank" rel="noopener">Cal.com</a>
@@ -565,8 +593,8 @@
 
   /* ---------- Visor ---------- */
   const viewer = document.getElementById('viewer');
-  certTrack.addEventListener('click', e => {
-    const img = e.target.closest('img');
+  document.querySelector('.collapses').addEventListener('click', e => {
+    const img = e.target.closest('.slide.contain img');
     if (!img || !viewer.showModal) return;
     viewer.querySelector('img').src = img.src;
     viewer.querySelector('img').alt = img.alt;
@@ -627,5 +655,6 @@
   if (start) { openById(start); if (location.hash) setRoute(document.getElementById(start)?.classList.contains('item') ? start : ''); }
 })();
 </script>
+<script src="assets/cubo.js" defer></script>
 </body>
 </html>

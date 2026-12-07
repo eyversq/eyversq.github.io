@@ -14,15 +14,20 @@
 </p>
 
 <p align="center">
+  <img src="./assets/screenshots/work.jpg" alt="Trabajo: Good Lift" width="900">
+</p>
+
+<p align="center">
   <img src="./assets/screenshots/contact.png" alt="Formulario de contacto" width="445">
 </p>
 
 ## Resumen
 
-Una sola página estática en HTML, CSS y JavaScript, sin paso de compilación. Cada sección se abre como una fila desplegable y tiene su propia URL limpia (`/about`, `/skills`, `/contact`). La página abre en inglés, y el selector ES/EN recuerda la elección del visitante.
+Una sola página estática en HTML, CSS y JavaScript, sin paso de compilación. Cada sección se abre como una fila desplegable y tiene su propia URL limpia (`/good-lift`, `/about`, `/skills`, `/contact`). La página abre en inglés, y el selector ES/EN recuerda la elección del visitante.
 
 | Sección | Ruta |
 | :-- | :-- |
+| Trabajo: Good Lift | `/good-lift` |
 | Sobre mí | `/about` |
 | Trayectoria | `/experience` |
 | Formación | `/education` |

@@ -14,15 +14,20 @@
 </p>
 
 <p align="center">
+  <img src="./assets/screenshots/work.jpg" alt="Work: Good Lift" width="900">
+</p>
+
+<p align="center">
   <img src="./assets/screenshots/contact.png" alt="Contact form" width="445">
 </p>
 
 ## Overview
 
-A single static page written in plain HTML, CSS and JavaScript, with no build step. Each section opens as an expandable row and has its own clean URL (`/about`, `/skills`, `/contact`). The page opens in English, and the ES/EN switch remembers the visitor's choice.
+A single static page written in plain HTML, CSS and JavaScript, with no build step. Each section opens as an expandable row and has its own clean URL (`/good-lift`, `/about`, `/skills`, `/contact`). The page opens in English, and the ES/EN switch remembers the visitor's choice.
 
 | Section | Route |
 | :-- | :-- |
+| Work: Good Lift | `/good-lift` |
 | About me | `/about` |
 | Experience | `/experience` |
 | Education | `/education` |
