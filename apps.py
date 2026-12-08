@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
-SECCIONES = ['404.html', 'good-lift', 'about', 'certificates', 'contact', 'education', 'experience', 'skills']
+SECCIONES = ['404.html', 'good-lift', 'forza-modulo', 'about', 'certificates', 'contact', 'education', 'experience', 'skills']
 
 
 def redireccion(app):
@@ -35,6 +35,7 @@ def main():
     html = (RAIZ / 'index.html').read_text(encoding='utf-8')
     for s in SECCIONES:
         destino = RAIZ / s if s.endswith('.html') else RAIZ / s / 'index.html'
+        destino.parent.mkdir(exist_ok=True)
         destino.write_text(html, encoding='utf-8', newline='\n')
     print(len(apps), 'apps')
 
